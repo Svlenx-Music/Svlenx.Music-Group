@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Svlenx.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --bg-dark: #050505;
+            --bg-panel: rgba(20, 20, 20, 0.6);
+            --accent-primary: #ffffff;
+            --text-main: #ffffff;
+            --text-muted: #888;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --border-glow: rgba(255, 255, 255, 0.3);
+            --font-main: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        /* --- RESET & BASE --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- UTILITIES --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .mono { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: -0.5px; }
+        .badge { 
+            background: rgba(255,255,255,0.1); 
+            padding: 4px 12px; 
+            border-radius: 20px; 
+            border: 1px solid var(--border-light);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- NAVIGATION STYLES --- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px; /* Fixed height for header */
+        }
+
+        .brand { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; z-index: 1001; }
+        
+        .nav-links { 
+            display: flex; 
+            gap: 30px; 
+            align-items: center; 
+        }
+
+        .nav-links a { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-primary); }
+        
+        .cta-btn {
+            background: var(--accent-primary);
+            color: #000 !important; /* Force text black */
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,255,255,0.15); }
+
+        /* HAMBURGER MENU ICON */
+        .mobile-toggle {
+            display: none;
+            cursor: pointer;
+            z-index: 1001;
+            font-size: 1.5rem;
+            color: #fff;
+            padding: 5px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            padding: 100px 0;
+            align-items: center;
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 400px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-visual img { width: 180px; height: 180px; object-fit: contain; z-index: 2; }
+        
+        .hero-visual::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px dashed var(--border-light);
+            border-radius: 50%;
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .hero-content p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 30px; }
+
+        /* --- STATS STRIP --- */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: var(--bg-panel);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            padding: 40px 0;
+            margin: 40px 0;
+        }
+        
+        .stat-item { text-align: center; border-right: 1px solid var(--border-light); }
+        .stat-item:last-child { border-right: none; }
+        .stat-number { display: block; font-size: 2.5rem; font-weight: 800; font-family: var(--font-mono); }
+        .stat-label { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* --- TEAM & INFO GRID --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin: 80px 0;
+        }
+
+        .section-header { margin-bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .section-header h2 { font-size: 2rem; }
+
+        .team-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+
+        .card {
+            background: linear-gradient(145deg, rgba(30,30,30,0.4), rgba(10,10,10,0.4));
+            border: 1px solid var(--border-light);
+            padding: 25px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        
+        .card:hover { border-color: var(--border-glow); transform: translateY(-3px); }
+        .card h3 { margin: 10px 0 5px; font-size: 1.2rem; }
+        .card .role { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; display: block; margin-bottom: 15px; }
+        .card p { font-size: 0.9rem; color: #aaa; line-height: 1.5; }
+
+        /* --- SIDEBAR --- */
+        .sidebar-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-light);
+            padding: 30px;
+            border-radius: 8px;
+            height: 100%;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .contact-row:last-child { border-bottom: none; }
+        .icon-box {
+            width: 40px; height: 40px; background: rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center;
+            margin-right: 15px; border-radius: 4px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000;
+            border-top: 1px solid var(--border-light);
+            padding: 80px 0 30px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: #666; }
+        
+        .newsletter input {
+            background: #111; border: 1px solid #333; color: #fff;
+            padding: 10px; width: 100%; margin-bottom: 10px;
+            font-family: var(--font-mono);
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            /* Show Hamburger */
+            .mobile-toggle { display: block; }
+            
+            /* Hide Links by default */
+            .nav-links {
+                position: absolute;
+                top: 70px; /* Below the header */
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                align-items: center;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-in-out, padding 0.3s ease;
+                border-bottom: 1px solid var(--border-light);
+            }
+
+            /* Active State for Mobile Menu */
+            .nav-links.active {
+                max-height: 400px; /* Enough height for links */
+                padding: 30px 0;
+            }
+
+            .nav-links a { margin: 10px 0; font-size: 1.1rem; }
+            
+            /* Stack other grids */
+            .hero, .stats-strip, .info-grid, .footer-grid { grid-template-columns: 1fr; }
+            .stat-item { border-right: none; border-bottom: 1px solid var(--border-light); padding: 20px 0; }
+            .hero-visual { height: 280px; order: -1; }
+            .hero-content h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="brand">Svlenx.</a>
+            
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                &#9776; </div>
+
+            <div class="nav-links" id="navLinks">
+                <a href="aboutus.html" class="active">About</a>
+                <a href="mailto:svlenx.music@gmail.com">Contact</a>
+                <a href="https://forms.fillout.com/t/oJasWZa64aus" class="cta-btn">Submit Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <span class="badge mono">EST. 2024 &bull; KERALA, INDIA</span>
+                <h1>Svlenx.<span style="color: #666;">Music</span></h1>
+                <p>Svlenx. is more than a label, it's a digital ecosystem for the next generation of sound. Bridging the gap between raw talent and global distribution.</p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <a href="#team" class="cta-btn">Meet the Team</a>
+                    <a href="mailto:svlenx.music@gmail.com" class="cta-btn" style="background: transparent; color: #fff !important; border: 1px solid #fff;">Contact Us</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="assets/logo.png" alt="Svlenx Logo" onerror="this.style.display='none';">
+            </div>
+        </section>
+    </div>
+
+    <div class="stats-strip">
+        <div class="stat-item">
+            <span class="stat-number" data-target="150">0+</span>
+            <span class="stat-label">Global Releases</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">1M+</span>
+            <span class="stat-label">Total Streams</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Support</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Independent</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="info-grid">
+            <div class="content-col">
+                <div class="section-header">
+                    <h2 id="team">Core Operations</h2>
+                    <span class="mono">Teams</span>
+                </div>
+                <div class="team-wrapper">
+                    <div class="card">
+                        <span class="badge" style="position: absolute; top: 20px; right: 20px;">CEO</span>
+                        <h3>AKMPHONK</h3>
+                        <span class="role mono">Support Team Manager</span>
+                        <p>Directing label operations, managing support team and artist relations.</p>
+                    </div>
+                    <div class="card">
+                        <h3>DNVXM</h3>
+                        <span class="role mono">Distribution Manager</span>
+                        <p>Handling DSP ingestions and release strategy.</p>
+                    </div>
+                     <div class="card" style="grid-column: 1 / -1; border-color: rgba(255,255,255,0.05); background: transparent;">
+                        <h3>Partner: Label Engine</h3>
+                        <span class="role mono">Our distributor</span>
+                        <p>Our official distributor for global music distribution, since 2024</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-col">
+                <div class="sidebar-card">
+                    <h3 style="margin-bottom: 30px;">HQ Info</h3>
+                    <div class="contact-row">
+                        <div>
+                            <span class="mono" style="color: #666; display: block;">Location</span>
+                            <strong>Kerala, India</strong>
+                        </div>
+                    </div>
+                    <div class="contact-row">
+                        <div>
+                            <span class="mono" style="color: #666; display: block;">Email</span>
+                            <a href="mailto:svlenx.music@gmail.com">svlenx.music@gmail.com</a>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h2 class="brand" style="margin-bottom: 15px;">Svlenx.</h2>
+                    <p style="color: #666;">Distributing and promoting electronic genres like phonk since 2024.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="help.html">Guidance</a></li>
+                        <li><a href="helpcenter.html">Help center</a></li>
+                    </ul>
+                </div>
+            <div style="border-top: 1px solid #222; padding-top: 20px; text-align: center; font-size: 0.8rem; color: #444;">
+                &copy; <script>document.write(new Date().getFullYear())</script> Svlenx.Music, All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+        }
+
+        // Clock
+        setInterval(() => {
+            document.getElementById('clock').innerText = new Date().toLocaleTimeString();
+        }, 1000);
+
+        // Stats Counter
+        document.querySelectorAll('.stat-number').forEach(stat => {
+            const target = +stat.getAttribute('data-target');
+            if(!target) return;
+            const updateCount = () => {
+                const count = +stat.innerText.replace(/\D/g,'');
+                const inc = target / 200;
+                if(count < target) {
+                    let val = Math.ceil(count + inc);
+                    if(target >= 1000000) stat.innerText = (val/1000000).toFixed(1) + 'M+';
+                    else stat.innerText = val + '+';
+                    setTimeout(updateCount, 20);
+                } else {
+                    if(target >= 1000000) stat.innerText = "1M+";
+                    else if(target >= 150) stat.innerText = "150+";
+                }
+            };
+            updateCount();
+        });
+    </script>
+</body>
+</html>
