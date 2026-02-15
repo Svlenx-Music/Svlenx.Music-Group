@@ -1,14 +1,14 @@
 :root {
     color-scheme: light;
-  --bg: #ffffff;
-  --bg-alt: #0033ca;
-  --ink: #fffb00;
+  --bg: #00d9ff;
+  --bg-alt: #00d9ff;
+  --ink: #ffffff;
   --muted: #ffffff;
   --accent: #4ff0e8;
-  --accent-2: #000000;
-  --card: rgba(0, 0, 0, 0.03);
-  --stroke: rgba(255, 255, 255, 0.1);
-  --shadow: rgba(0, 0, 0, 0.35);
+  --accent-2: #00d9ff;
+  --card: rgba(255, 255, 255, 0.03);
+  --stroke: rgba(0, 255, 242, 0.1);
+  --shadow: rgba(0, 247, 255, 0.35);
 }
 
 * {
@@ -68,8 +68,8 @@ a {
   align-items: center;
   justify-content: space-between;
   padding: 22px 6vw;
-  background: rgba(15, 17, 21, 0.98);
-  border-bottom: 1px solid var(--stroke);
+  background: transparent;
+  border-bottom: 1px solid transparent;
 }
 
 .logo {
@@ -777,6 +777,14 @@ main {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   background: rgba(255, 255, 255, 0.03);
 }
+.services .service h3 {
+  color: #f7fbff;
+}
+
+.services .service p {
+  color: #d7e8ff;
+}
+
 .service:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
@@ -816,7 +824,7 @@ main {
   align-items: start;
   padding: 40px 6vw 48px;
   border-top: 1px solid var(--stroke);
-  background: #0a34c6;
+  background: linear-gradient(120deg, #0c285f 0%, #153ea8 52%, #0a8cb4 100%);
   position: relative;
   overflow: hidden;
 }
@@ -826,11 +834,11 @@ main {
   position: absolute;
   inset: -20% -10%;
   background:
-    radial-gradient(circle at 12% 25%, rgba(245, 229, 27, 0.24), transparent 42%),
-    radial-gradient(circle at 88% 28%, rgba(245, 229, 27, 0.18), transparent 48%),
-    linear-gradient(120deg, rgba(245, 229, 27, 0.12), transparent 60%),
-    radial-gradient(320px 220px at 82% 92%, transparent 62%, rgba(245, 229, 27, 0.18) 63%, transparent 70%);
-  opacity: 0.9;
+    radial-gradient(circle at 15% 20%, rgba(120, 227, 255, 0.26), transparent 44%),
+    radial-gradient(circle at 86% 30%, rgba(255, 208, 104, 0.24), transparent 46%),
+    linear-gradient(120deg, rgba(64, 245, 224, 0.16), transparent 60%),
+    radial-gradient(340px 220px at 84% 94%, transparent 62%, rgba(255, 208, 104, 0.2) 63%, transparent 70%);
+  opacity: 0.85;
   pointer-events: none;
   animation: geoDrift 28s ease-in-out infinite;
 }
@@ -888,7 +896,7 @@ main {
   font-size: 0.9rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #f5e51b;
+  color: #ffe08a;
 }
 
 .footer-links {

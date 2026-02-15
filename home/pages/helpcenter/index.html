@@ -45,9 +45,9 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(5, 5, 5, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-light);
+            background: transparent;
+            backdrop-filter: none;
+            border-bottom: 1px solid transparent;
         }
 
         .nav-container {
@@ -162,11 +162,6 @@
         <div class="container nav-container">
             <a href="#" class="brand">Svlenx.</a>
             <div class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('active')">&#9776;</div>
-            <div class="nav-links" id="navLinks">
-                <a href="about.html">About</a>
-                <a href="#">Releases</a>
-                <a href="#" class="active">Help Center</a>
-            </div>
         </div>
     </nav>
 

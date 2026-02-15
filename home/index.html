@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Svlenx.Music — Record Label</title>
+    <meta
+      name="description"
+      content="Svlenx.Music is a forward-leaning record label and creative studio cultivating boundary-pushing artists."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="logo">
+        <img src="../assets/logo.png" alt="Svlenx.Music logo" class="logo-mark" />
+        <span>Svlenx.Music</span>
+      </div>
+      <nav class="nav">
+        <a href="https://open.spotify.com/playlist/3q6cJl6GoseNBsAZlIyaQT?si=1S1F3mCRS_C8_eUWXkq2rQ">Releases</a>
+        <a href="#services">Services</a>
+        <a href="pages/about/" class="cta-link">About us</a>
+        <a href="pages/helpcenter/" class="nav-pill">Contact</a>
+        <a href="pages/help/" class="nav-pill">Guidance</a>
+        <a href="https://svlenxlogin.zite.so/" class="nav-pill primary">Login</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero reveal reveal-left">
+        <div class="hero-content">
+          <p class="eyebrow">Independent Record Label</p>
+          <h1>Svlenx.Music</h1>
+          <p class="subhead">
+            We are a record label mainly focusing on developing artists and reach wider audiance.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://forms.fillout.com/t/oJasWZa64aus">Submit demo</a>
+            <a class="button ghost" href="https://open.spotify.com/playlist/3q6cJl6GoseNBsAZlIyaQT?si=1S1F3mCRS_C8_eUWXkq2rQ">View Releases</a>
+          </div>
+          <div class="hero-highlights">
+            <div>
+              <span class="stat">Artist-first</span>
+              <span class="label">development and support</span>
+            </div>
+            <div>
+              <span class="stat">Global</span>
+              <span class="label">distribution &amp; analytics</span>
+            </div>
+            <div>
+              <span class="stat">Strategic</span>
+              <span class="label">release plans and support</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="turntable">
+            <div class="platter"></div>
+            <div class="arm"></div>
+          </div>
+          <div class="waveform">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="services" class="section reveal reveal-right">
+        <div class="section-header">
+          <h2>What we do</h2>
+          <p>
+            Our services!
+          </p>
+        </div>
+        <div class="services">
+          <div class="service box-text">
+            <h3>Distribution</h3>
+            <p>Music distribution and rights management on behalf of artists accross all streaming platforms</p>
+          </div>
+          <div class="service box-text">
+            <h3>Copyright management</h3>
+            <p>We mainly focus on providing advanced copyright protection services for protecting your music</p>
+          </div>
+          <div class="service box-text">
+            <h3>Lisencing</h3>
+            <p>Advanced Lisencing methods for sharing ownership of your music and increase revenue</p>
+          </div>
+          <div class="service box-text">
+            <h3>Label services</h3>
+            <p>We provide free cover arts and dashboards, to make everything more easy and proffessional</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer reveal reveal-right">
+      <div class="footer-brand">
+        <div class="logo">Svlenx.Music</div>
+        <p>Record label for developing artists</p>
+        <div class="footer-meta">
+          <p>Svlenx.Music Group</p>
+          <p>Kerala, India</p>
+          <p>svlenx.music@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="#services">Services</a>
+            <a href="https://open.spotify.com/playlist/3q6cJl6GoseNBsAZlIyaQT?si=1S1F3mCRS_C8_eUWXkq2rQ">Releases</a>
+            <a href="pages/helpcenter/">Contact Us</a>
+            <a href="pages/help/">Articles</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Social</h4>
+          <div class="footer-links">
+            <a href="#">Instagram</a>
+            <a href="#">YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Svlenx.Music Group. All rights reserved</p>
+      </div>
+    </footer>
+
+    <script>
+      if (window.location.pathname.endsWith("/index.html")) {
+        const cleanPath = window.location.pathname.replace(/index\.html$/, "");
+        window.history.replaceState({}, "", cleanPath + window.location.search + window.location.hash);
+      }
+
+      const toggle = document.querySelector(".nav-toggle");
+      const nav = document.querySelector(".nav");
+      toggle.addEventListener("click", () => {
+        nav.classList.toggle("open");
+        toggle.classList.toggle("open");
+      });
+
+      const carousels = document.querySelectorAll("[data-carousel]");
+      carousels.forEach((carousel) => {
+        const track = carousel.querySelector(".carousel-track");
+        let isDown = false;
+        let startX = 0;
+        let scrollLeft = 0;
+        let isPaused = false;
+        let scrollTimer;
+
+        track.addEventListener("mousedown", (event) => {
+          isDown = true;
+          startX = event.pageX - track.offsetLeft;
+          scrollLeft = track.scrollLeft;
+        });
+
+        track.addEventListener("mouseleave", () => {
+          isDown = false;
+        });
+
+        track.addEventListener("mouseup", () => {
+          isDown = false;
+        });
+
+        track.addEventListener("mousemove", (event) => {
+          if (!isDown) return;
+          event.preventDefault();
+          const x = event.pageX - track.offsetLeft;
+          const walk = (x - startX) * 1.4;
+          track.scrollLeft = scrollLeft - walk;
+        });
+
+        track.addEventListener("mouseenter", () => {
+          isPaused = true;
+        });
+
+        track.addEventListener("mouseleave", () => {
+          isPaused = false;
+        });
+
+        const slideNext = () => {
+          const card = track.querySelector("*");
+          if (!card) return;
+          const cardWidth = card.getBoundingClientRect().width + 20;
+          const maxScroll = track.scrollWidth - track.clientWidth;
+          if (track.scrollLeft >= maxScroll - 2) {
+            track.scrollTo({ left: 0, behavior: "smooth" });
+            return;
+          }
+          track.scrollBy({ left: cardWidth, behavior: "smooth" });
+        };
+
+        let autoScroll = setInterval(() => {
+          if (isDown || isPaused) return;
+          slideNext();
+        }, 4200);
+
+        track.addEventListener("touchstart", () => {
+          clearInterval(autoScroll);
+        });
+
+        track.addEventListener("touchend", () => {
+          autoScroll = setInterval(() => {
+            if (isDown || isPaused) return;
+            slideNext();
+          }, 4200);
+        });
+
+        track.addEventListener("scroll", () => {
+          carousel.classList.add("is-scrolling");
+          clearTimeout(scrollTimer);
+          scrollTimer = setTimeout(() => {
+            carousel.classList.remove("is-scrolling");
+          }, 240);
+        });
+      });
+
+      const reveals = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      reveals.forEach((section) => revealObserver.observe(section));
+    </script>
+  </body>
+</html>
